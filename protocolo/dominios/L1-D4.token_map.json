@@ -1,0 +1,13 @@
+{
+ "seat_status": "X16",
+ "bookings": "X20",
+ "events": "X17",
+ "availability_view": "X18",
+ "hold_log": "X21",
+ "hold_seat": "X12",
+ "confirm_booking": "X11",
+ "view_availability": "X15",
+ "rebuild_availability": "X14",
+ "create_event": "X13",
+ "read_booking": "X19"
+}

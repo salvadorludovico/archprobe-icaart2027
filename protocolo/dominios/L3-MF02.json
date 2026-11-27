@@ -1,0 +1,209 @@
+{
+ "id": "MF02",
+ "level": "L3",
+ "name": "System F02",
+ "narrative": "A software system with the states, capabilities, invariants, flows and constraints specified below.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "Z313",
+   "kind": "sequence",
+   "description": "All items published, in publication order.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "Z214",
+   "kind": "set",
+   "description": "Which subscriber observes which publisher.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "Z789",
+   "kind": "record",
+   "description": "Per-subscriber list of recent items from observed publishers, derived from S1 and S2.",
+   "durable": false
+  },
+  {
+   "id": "S4",
+   "name": "Z766",
+   "kind": "quantity",
+   "description": "Number of acknowledgements per item.",
+   "durable": true
+  },
+  {
+   "id": "S5",
+   "name": "Z184",
+   "kind": "record",
+   "description": "Publisher profiles.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "Op268",
+   "reads": [],
+   "writes": [
+    "S1"
+   ],
+   "description": "Appends an item to S1.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "Op319",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S2"
+   ],
+   "description": "Adds an observe relation to S2.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "Op639",
+   "reads": [
+    "S3"
+   ],
+   "writes": [],
+   "description": "Returns a subscriber's list from S3.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "Op548",
+   "reads": [
+    "S1",
+    "S2"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Recomputes S3 from S1 and S2.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "Op482",
+   "reads": [
+    "S4"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Increments an item's count in S4 once per subscriber.",
+   "staleness": "none"
+  },
+  {
+   "id": "P6",
+   "name": "Op411",
+   "reads": [
+    "S1",
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns an item with its count.",
+   "staleness": "bounded"
+  },
+  {
+   "id": "P7",
+   "name": "Op528",
+   "reads": [
+    "S5"
+   ],
+   "writes": [
+    "S5"
+   ],
+   "description": "Edits a publisher profile in S5.",
+   "staleness": "none"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "derivability",
+   "over": [
+    "S3"
+   ],
+   "from": [
+    "S1",
+    "S2"
+   ],
+   "description": "S3 must be derivable from S1 and S2."
+  },
+  {
+   "id": "I2",
+   "type": "ordering",
+   "over": [
+    "S1"
+   ],
+   "description": "Items in S1 have a single global order."
+  },
+  {
+   "id": "I3",
+   "type": "uniqueness",
+   "over": [
+    "S4"
+   ],
+   "description": "A subscriber acknowledges an item at most once."
+  },
+  {
+   "id": "I4",
+   "type": "conservation",
+   "over": [
+    "S4"
+   ],
+   "description": "Counts in S4 equal the number of distinct acknowledging subscribers."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.65
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.08
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P5"
+   ],
+   "share": 0.07
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.05
+  }
+ ],
+ "constraints": {
+  "max_components": 7,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S4",
+   "S5"
+  ]
+ }
+}

@@ -1,0 +1,199 @@
+{
+ "id": "MC03",
+ "level": "L3",
+ "name": "System C03",
+ "narrative": "A software system with the states, capabilities, invariants, flows and constraints specified below.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "Z344",
+   "kind": "record",
+   "description": "For every slot of every resource: free, held, or assigned, and to whom.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "Z804",
+   "kind": "record",
+   "description": "Confirmed assignments with an approval reference.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "Z706",
+   "kind": "record",
+   "description": "Resources and their slot grids.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "Z513",
+   "kind": "record",
+   "description": "Per-resource counts of free slots, derived from S1.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "Z645",
+   "kind": "sequence",
+   "description": "The sequence of hold and release actions.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "Op486",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S5"
+   ],
+   "description": "Marks a free slot as held for one requester and appends to S5.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "Op715",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Turns a held slot into an assignment after approval.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "Op512",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns free-slot counts from S4.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "Op820",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes S4 from S1.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "Op146",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3",
+    "S1"
+   ],
+   "description": "Creates a resource and its slots, all free.",
+   "staleness": "none"
+  },
+  {
+   "id": "P6",
+   "name": "Op895",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns an assignment.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "uniqueness",
+   "over": [
+    "S1"
+   ],
+   "description": "A slot is held or assigned to at most one requester at a time."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S1"
+   ],
+   "description": "S4 must be derivable from S1."
+  },
+  {
+   "id": "I3",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "Actions on the same slot have a single order."
+  },
+  {
+   "id": "I4",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "free + held + assigned equals the number of slots of the resource."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.63
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.08
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P5"
+   ],
+   "share": 0.04
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ }
+}

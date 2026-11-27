@@ -1,0 +1,235 @@
+{
+ "id": "D2",
+ "level": "L1",
+ "name": "System D2",
+ "narrative": "A software system with the states, capabilities, invariants, flows and constraints specified below.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "X21",
+   "kind": "quantity",
+   "description": "Available, reserved and shipped units per SKU.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "X16",
+   "kind": "record",
+   "description": "X16 with their line items and status.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "X19",
+   "kind": "record",
+   "description": "Products, prices and descriptions.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "X12",
+   "kind": "record",
+   "description": "A searchable projection of the X19.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "X15",
+   "kind": "sequence",
+   "description": "The sequence of X15 events.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "X17",
+   "reads": [
+    "S1",
+    "S3"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Creates an X16 and moves units from available to reserved.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "X14",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S1",
+    "S2",
+    "S5"
+   ],
+   "description": "Moves reserved units to shipped, marks the X16 shipped, appends a X15 event.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "X18",
+   "reads": [],
+   "writes": [
+    "S1"
+   ],
+   "description": "Adds received units to available stock.",
+   "staleness": "none"
+  },
+  {
+   "id": "P4",
+   "name": "X22",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Searches products.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "X13",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes the search projection from the X19.",
+   "staleness": "any"
+  },
+  {
+   "id": "P6",
+   "name": "X11",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Edits a product.",
+   "staleness": "none"
+  },
+  {
+   "id": "P7",
+   "name": "X20",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns an X16's status.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "available + reserved + shipped equals total received, per SKU."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S3"
+   ],
+   "description": "The search index must be derivable from the X19."
+  },
+  {
+   "id": "I3",
+   "type": "uniqueness",
+   "over": [
+    "S2"
+   ],
+   "description": "An X16 is created at most once and shipped at most once."
+  },
+  {
+   "id": "I4",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "X15 events have a single global X16."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P4"
+   ],
+   "share": 0.6
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P7"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.05
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.02
+  },
+  {
+   "id": "F6",
+   "steps": [
+    "P6",
+    "P5"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 7,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ],
+  [
+   "P6"
+  ],
+  [
+   "P7"
+  ]
+ ]
+}

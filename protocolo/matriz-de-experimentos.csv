@@ -1,0 +1,7 @@
+experiment_id,hipotese,nivel,dominios,modelos,execucoes,chamadas,custo_estimado_usd,status
+MORFOGENESE_SOFTWARE-EXP-000,ensaio,L0+L3,D1 + 1 procedural,gemini-3.7-flash,2,8,0.20,planned
+MORFOGENESE_SOFTWARE-EXP-001,HW1/HW2,L0,D1-D4,M1;M2;M3,5,60,2.3,planned
+MORFOGENESE_SOFTWARE-EXP-002,HW1/HW2,L1,D1-D4 renomeados,M1;M2;M3,5,60,2.3,planned
+MORFOGENESE_SOFTWARE-EXP-003,HW2,L2,D1-D4 camuflados,M1;M2;M3,5,60,2.3,planned
+MORFOGENESE_SOFTWARE-EXP-004,HW1/HW2,L3,10 procedurais,M1;M2;M3,5,150,5.7,planned
+MORFOGENESE_SOFTWARE-EXP-005,baselines,L0-L3,todos,monolito;aleatorio,1000 amostras,0,0,planned

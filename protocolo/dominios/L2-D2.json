@@ -1,0 +1,250 @@
+{
+ "id": "D2",
+ "level": "L2",
+ "name": "Laboratory reagent stock and sample requests",
+ "narrative": "A research institute manages reagents. Scientists search the reagent list, submit sample requests that reserve reagent units, and the stockroom dispatches requests and receives deliveries.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "reagent_units",
+   "kind": "quantity",
+   "description": "Available, reserved and dispatched units per reagent.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "requests",
+   "kind": "record",
+   "description": "Sample requests with their lines and status.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "reagent_list",
+   "kind": "record",
+   "description": "Reagents, hazard classes and descriptions.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "reagent_search_view",
+   "kind": "record",
+   "description": "A searchable projection of the reagent list.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "dispatches",
+   "kind": "sequence",
+   "description": "The sequence of dispatch events.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "submit_request",
+   "reads": [
+    "S1",
+    "S3"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Creates a request and moves units from available to reserved.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "dispatch_request",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S1",
+    "S2",
+    "S5"
+   ],
+   "description": "Moves reserved units to dispatched, marks the request dispatched, appends a dispatch event.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "receive_delivery",
+   "reads": [],
+   "writes": [
+    "S1"
+   ],
+   "description": "Adds delivered units to available.",
+   "staleness": "none"
+  },
+  {
+   "id": "P4",
+   "name": "search_reagents",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Searches reagents.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "rebuild_search_view",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes the search projection from the reagent list.",
+   "staleness": "any"
+  },
+  {
+   "id": "P6",
+   "name": "edit_reagent",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Edits a reagent entry.",
+   "staleness": "none"
+  },
+  {
+   "id": "P7",
+   "name": "request_status",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns a request's status.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "available + reserved + dispatched equals total delivered, per reagent."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S3"
+   ],
+   "description": "The search view must be derivable from the reagent list."
+  },
+  {
+   "id": "I3",
+   "type": "uniqueness",
+   "over": [
+    "S2"
+   ],
+   "description": "A request is created at most once and dispatched at most once."
+  },
+  {
+   "id": "I4",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "Dispatch events have a single global order."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P4"
+   ],
+   "share": 0.6
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P7"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.05
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.02
+  },
+  {
+   "id": "F6",
+   "steps": [
+    "P6",
+    "P5"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 7,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ],
+  [
+   "P6"
+  ],
+  [
+   "P7"
+  ]
+ ],
+ "canonical_partition_alt": [
+  [
+   "P1",
+   "P2",
+   "P3",
+   "P7"
+  ],
+  [
+   "P4",
+   "P5"
+  ],
+  [
+   "P6"
+  ]
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "id": "D4",
+ "level": "L2",
+ "name": "Microscope time-slot allocation in a shared facility",
+ "narrative": "A shared imaging facility. Researchers check slot availability, hold a slot on an instrument, then submit an approval code to confirm; facility staff register instruments and their slot grids.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "slot_status",
+   "kind": "record",
+   "description": "For every slot of every instrument: free, held, or allocated, and to whom.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "allocations",
+   "kind": "record",
+   "description": "Confirmed allocations with approval reference.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "instruments",
+   "kind": "record",
+   "description": "Instruments and their slot grids.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "availability_summary",
+   "kind": "record",
+   "description": "Per-instrument counts of free slots by day, derived from slot status.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "hold_history",
+   "kind": "sequence",
+   "description": "The sequence of hold and release actions.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "hold_slot",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S5"
+   ],
+   "description": "Marks a free slot as held for one researcher and appends to the hold history.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "confirm_allocation",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Turns a held slot into an allocation after approval.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "view_availability",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns free-slot counts by day.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "rebuild_availability",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes availability counts from slot status.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "register_instrument",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3",
+    "S1"
+   ],
+   "description": "Creates an instrument and its slots, all free.",
+   "staleness": "none"
+  },
+  {
+   "id": "P6",
+   "name": "read_allocation",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns an allocation.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "uniqueness",
+   "over": [
+    "S1"
+   ],
+   "description": "A slot is held or allocated to at most one researcher at a time."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S1"
+   ],
+   "description": "Availability counts must be derivable from slot status."
+  },
+  {
+   "id": "I3",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "Hold actions on the same slot have a single order."
+  },
+  {
+   "id": "I4",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "free + held + allocated equals the number of slots of the instrument."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.65
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.07
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P5",
+    "P4"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P6"
+  ]
+ ],
+ "canonical_partition_alt": [
+  [
+   "P1",
+   "P2",
+   "P5",
+   "P6"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ]
+}

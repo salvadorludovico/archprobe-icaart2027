@@ -1,0 +1,217 @@
+{
+ "id": "MR02",
+ "level": "L3",
+ "name": "System R02",
+ "narrative": "A software system with the states, capabilities, invariants, flows and constraints specified below.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "Z500",
+   "kind": "quantity",
+   "description": "Per-item counts in three pools: available, held and released; items move between pools.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "Z180",
+   "kind": "record",
+   "description": "Requests, each holding items from S1 and carrying a status.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "Z652",
+   "kind": "record",
+   "description": "The list of items and their attributes.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "Z987",
+   "kind": "record",
+   "description": "A searchable projection of S3.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "Z634",
+   "kind": "sequence",
+   "description": "The log of release events.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "Op372",
+   "reads": [
+    "S1",
+    "S3"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Creates a request and moves its items from available to held.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "Op197",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S1",
+    "S2",
+    "S5"
+   ],
+   "description": "Moves a request's held items to released, marks it released and appends to S5.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "Op782",
+   "reads": [],
+   "writes": [
+    "S1"
+   ],
+   "description": "Adds newly arrived items to available.",
+   "staleness": "none"
+  },
+  {
+   "id": "P4",
+   "name": "Op584",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Searches S4.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "Op152",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes S4 from S3.",
+   "staleness": "any"
+  },
+  {
+   "id": "P6",
+   "name": "Op301",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns a request's status.",
+   "staleness": "bounded"
+  },
+  {
+   "id": "P7",
+   "name": "Op381",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Edits an item's attributes.",
+   "staleness": "none"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "available + held + released equals the total that arrived, per item."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S3"
+   ],
+   "description": "S4 must be derivable from S3."
+  },
+  {
+   "id": "I3",
+   "type": "uniqueness",
+   "over": [
+    "S2"
+   ],
+   "description": "A request is created at most once and released at most once."
+  },
+  {
+   "id": "I4",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "Release events have a single global order."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P4"
+   ],
+   "share": 0.55
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.08
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.04
+  },
+  {
+   "id": "F6",
+   "steps": [
+    "P7"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 7,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ }
+}

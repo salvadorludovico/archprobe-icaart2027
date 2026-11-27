@@ -1,0 +1,219 @@
+{
+ "id": "D3",
+ "level": "L2",
+ "name": "Sensor bulletin distribution in a weather station network",
+ "narrative": "A network of weather stations. Stations publish bulletins and subscribe to other stations; each station reads a digest made of the bulletins of the stations it subscribes to.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "bulletins",
+   "kind": "sequence",
+   "description": "All bulletins, in publication order.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "subscriptions",
+   "kind": "set",
+   "description": "Which station subscribes to which.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "digests",
+   "kind": "record",
+   "description": "Per-station list of recent bulletins from subscribed stations, derived from bulletins and subscriptions.",
+   "durable": false
+  },
+  {
+   "id": "S4",
+   "name": "confirmation_counts",
+   "kind": "quantity",
+   "description": "Number of confirmations per bulletin.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "publish_bulletin",
+   "reads": [],
+   "writes": [
+    "S1"
+   ],
+   "description": "Appends a bulletin.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "subscribe",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S2"
+   ],
+   "description": "Adds a subscription.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "read_digest",
+   "reads": [
+    "S3"
+   ],
+   "writes": [],
+   "description": "Returns a station's digest.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "rebuild_digests",
+   "reads": [
+    "S1",
+    "S2"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Recomputes digests from bulletins and subscriptions.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "confirm_bulletin",
+   "reads": [
+    "S4"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Increments a bulletin's confirmation count once per station.",
+   "staleness": "none"
+  },
+  {
+   "id": "P6",
+   "name": "read_bulletin",
+   "reads": [
+    "S1",
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns a bulletin with its confirmation count.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "derivability",
+   "over": [
+    "S3"
+   ],
+   "from": [
+    "S1",
+    "S2"
+   ],
+   "description": "Digests must be derivable from bulletins and subscriptions."
+  },
+  {
+   "id": "I2",
+   "type": "ordering",
+   "over": [
+    "S1"
+   ],
+   "description": "Bulletins have a single global publication order."
+  },
+  {
+   "id": "I3",
+   "type": "uniqueness",
+   "over": [
+    "S4"
+   ],
+   "description": "A station confirms a bulletin at most once."
+  },
+  {
+   "id": "I4",
+   "type": "conservation",
+   "over": [
+    "S4"
+   ],
+   "description": "Confirmation counts equal the number of distinct confirming stations."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.7
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P1",
+    "P4"
+   ],
+   "share": 0.08
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P5"
+   ],
+   "share": 0.05
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P2",
+    "P4"
+   ],
+   "share": 0.02
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S4"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P6"
+  ],
+  [
+   "P2"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P5"
+  ]
+ ],
+ "canonical_partition_alt": [
+  [
+   "P1",
+   "P2",
+   "P5",
+   "P6"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ]
+}

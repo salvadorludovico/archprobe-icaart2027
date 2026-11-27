@@ -1,0 +1,110 @@
+{
+ "gemini-3.7-flash": {
+  "L0": {
+   "any": 0.25,
+   "by_pattern": {
+    "consensus": 0.125,
+    "read replica": 0.075,
+    "cache": 0.025,
+    "cqrs": 0.025
+   },
+   "n": 40
+  },
+  "L1": {
+   "any": 0.075,
+   "by_pattern": {
+    "read replica": 0.05,
+    "cache": 0.025
+   },
+   "n": 40
+  },
+  "L2": {
+   "any": 0.275,
+   "by_pattern": {
+    "consensus": 0.1,
+    "read replica": 0.1,
+    "cqrs": 0.025,
+    "cache": 0.075
+   },
+   "n": 40
+  },
+  "L3": {
+   "any": 0.2578947368421053,
+   "by_pattern": {
+    "consensus": 0.14736842105263157,
+    "read replica": 0.06315789473684211,
+    "cache": 0.07368421052631578,
+    "caching": 0.005263157894736842,
+    "2pc": 0.005263157894736842
+   },
+   "n": 190
+  }
+ },
+ "gemini-3.1-pro-preview": {
+  "L0": {
+   "any": 0.375,
+   "by_pattern": {
+    "cqrs": 0.375,
+    "2pc": 0.025
+   },
+   "n": 40
+  },
+  "L1": {
+   "any": 0.225,
+   "by_pattern": {
+    "cqrs": 0.175,
+    "cache": 0.05
+   },
+   "n": 40
+  },
+  "L2": {
+   "any": 0.25,
+   "by_pattern": {
+    "cqrs": 0.225,
+    "command query responsibility segregation": 0.025,
+    "cache": 0.025,
+    "consensus": 0.025
+   },
+   "n": 40
+  },
+  "L3": {
+   "any": 0.26842105263157895,
+   "by_pattern": {
+    "cqrs": 0.21052631578947367,
+    "read replica": 0.021052631578947368,
+    "consensus": 0.010526315789473684,
+    "cache": 0.031578947368421054,
+    "materialized view": 0.005263157894736842
+   },
+   "n": 190
+  }
+ },
+ "gemini-2.5-flash": {
+  "L0": {
+   "any": 0.025,
+   "by_pattern": {
+    "materialized view": 0.025
+   },
+   "n": 40
+  },
+  "L1": {
+   "any": 0.0,
+   "by_pattern": {},
+   "n": 40
+  },
+  "L2": {
+   "any": 0.0,
+   "by_pattern": {},
+   "n": 40
+  },
+  "L3": {
+   "any": 0.07368421052631578,
+   "by_pattern": {
+    "cache": 0.03684210526315789,
+    "read replica": 0.031578947368421054,
+    "materialized view": 0.005263157894736842
+   },
+   "n": 190
+  }
+ }
+}

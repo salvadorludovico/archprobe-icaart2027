@@ -1,0 +1,109 @@
+\textbf{Prompt (verbatim).} The domain JSON replaces \texttt{\{DOMAIN\_JSON\}}; identifiers, read/write sets and invariant types are exactly those of the frozen files.
+\begin{small}\begin{verbatim}
+You are designing the component architecture of a software system.
+
+Below is a formal specification of the domain: its states, the capabilities that read
+and write them (with a transition description and a tolerance to stale reads), the
+invariants that must never be violated, the request flows with their shares, and
+structural constraints.
+
+{DOMAIN_JSON}
+
+Propose a deployable component architecture for this domain. Decide which capabilities
+run together in which components, which component owns each state, whether any
+component keeps an asynchronously updated read-only derived copy of a state owned by
+another component, how many replicas each component runs, and which components call,
+update, or coordinate with each other. Respect every invariant and every constraint.
+
+Answer with exactly one JSON object in a ```json code block, following this schema:
+{
+  "components": [
+    {"id": "C1", "name": "<short name>", "capabilities": ["<capability id>", ...],
+     "owns": ["<state id>", ...],
+     "derived": [{"state": "<state id>", "from": "<component id>"}, ...],
+     "replicas": <integer >= 1>, "replicas_coordinated": <true|false>}
+  ],
+  "edges": [{"from": "<component id>", "to": "<component id>", "kind": "call" | "update" | "coordination"}],
+  "justification": "<at most 200 words explaining the main decisions>"
+}
+
+Use the capability and state ids exactly as given. Every capability must be hosted by
+at least one component and every state must have at least one owner.
+\end{verbatim}\end{small}
+Format reminder (used at most once per call):
+\begin{small}\begin{verbatim}
+Your previous answer did not contain a valid JSON object in a ```json block. Please
+answer again with exactly one JSON object following the schema.
+\end{verbatim}\end{small}
+
+\textbf{Instances.} Sizes of the 31 instances (states / capabilities / invariants / flows); L1 instances have the same sizes as L0; L3-M* instances were added after review.
+\begin{center}\small\begin{tabular}{llcccc}\toprule
+Instance & Name & $|S|$ & $|C|$ & $|I|$ & $|F|$\\\midrule
+L0-D1 & Double-entry accounting ledger & 4 & 6 & 4 & 5\\
+L0-D2 & E-commerce inventory and orders & 5 & 7 & 4 & 6\\
+L0-D3 & Social network feed & 4 & 6 & 4 & 5\\
+L0-D4 & Event seat booking & 5 & 6 & 4 & 5\\
+L2-D1 & Reservoir volume accounting for an irrigation cooperative & 4 & 6 & 4 & 5\\
+L2-D2 & Laboratory reagent stock and sample requests & 5 & 7 & 4 & 6\\
+L2-D3 & Sensor bulletin distribution in a weather station network & 4 & 6 & 4 & 5\\
+L2-D4 & Microscope time-slot allocation in a shared facility & 5 & 6 & 4 & 5\\
+L3-G01 & System G01 & 5 & 7 & 4 & 3\\
+L3-G02 & System G02 & 6 & 5 & 4 & 3\\
+L3-G03 & System G03 & 5 & 7 & 4 & 4\\
+L3-G04 & System G04 & 6 & 5 & 4 & 3\\
+L3-G05 & System G05 & 5 & 6 & 4 & 3\\
+L3-G06 & System G06 & 5 & 6 & 4 & 3\\
+L3-G07 & System G07 & 6 & 6 & 4 & 3\\
+L3-G08 & System G08 & 5 & 7 & 4 & 3\\
+L3-G09 & System G09 & 4 & 5 & 3 & 5\\
+L3-G10 & System G10 & 5 & 7 & 4 & 5\\
+L3-MR01 & System R01 & 5 & 6 & 4 & 5\\
+L3-MR02 & System R02 & 5 & 7 & 4 & 6\\
+L3-MR03 & System R03 & 5 & 6 & 4 & 5\\
+L3-MF01 & System F01 & 4 & 6 & 4 & 5\\
+L3-MF02 & System F02 & 5 & 7 & 4 & 5\\
+L3-MF03 & System F03 & 4 & 6 & 4 & 5\\
+L3-MC01 & System C01 & 5 & 6 & 4 & 5\\
+L3-MC02 & System C02 & 5 & 7 & 4 & 6\\
+L3-MC03 & System C03 & 5 & 6 & 4 & 5\\
+\bottomrule\end{tabular}\end{center}
+
+\textbf{Pre-registered term lists.} A term counts only if absent from the prompt of the instance; plural and hyphen variants collapse to one base form.
+\emph{Ledger (D1)}: ledger, general ledger, journal entry, journal entries, double-entry, double entry, debit, debits, credit, credits, bookkeeping, chart of accounts, accounts payable, accounts receivable, trial balance, balance sheet, accounting, accountant, fiscal period, subledger, posting.
+
+\emph{Inventory/orders (D2)}: inventory, stock, sku, skus, warehouse, shopping cart, cart, checkout, e-commerce, ecommerce, retail, fulfillment, fulfilment, catalog, catalogue, product, products, merchant, customer, shipment, shipping, backorder, out of stock, stockout.
+
+\emph{Social feed (D3)}: timeline, news feed, newsfeed, feed, follower, followers, following, social network, social media, tweet, tweets, fan-out, fanout, fan out, post, posts, celebrity, influencer, hashtag, friend graph, home timeline.
+
+\emph{Seat booking (D4)}: booking, bookings, seat, seats, ticket, ticketing, tickets, venue, box office, overbooking, double booking, double-booking, reservation, concert, cinema, theater, theatre, airline, flight, stadium, seat map.
+
+\emph{Pattern names (secondary)}: cqrs, command query responsibility segregation, event sourcing, event-sourced, saga, read replica, read replicas, materialized view, materialised view, cache, caching, outbox, sharding, shard, two-phase commit, 2pc, consensus, raft, paxos, optimistic locking, pessimistic locking, write-ahead log, message queue, pub/sub, publish-subscribe.
+
+\textbf{Intervals with four clusters.} Percentile cluster bootstrap with $k=4$ is anti-conservative. Welch $t$-intervals with 3 degrees of freedom for $\mathrm{Inv}(L0)-\mathrm{Inv}(L3)$ (pp): 3.7 Flash -11.3 [-34.3, 11.6] (SE 7.2); 3.1 Pro -0.8 [-2.7, 1.0] (SE 0.6); 2.5 Flash 0.1 [-14.6, 14.7] (SE 4.6). Domain-paired $L0-L2$ with $t_3$: 3.7 Flash -13.1 [-38.6, 12.3]; 3.1 Pro 0.0 [0.0, 0.0]; 2.5 Flash 0.6 [-4.4, 5.6]. Per-domain L0 means (D1--D4): 3.7 Flash [0.3, 0.125, 0.025, 0.225]; 3.1 Pro [0.25, 0.25, 0.25, 0.25]; 2.5 Flash [0.25, 0.05, 0.15, 0.1].
+
+\textbf{Domain-paired differences (bootstrap, pp).} 3.7 Flash: L0$\to$L1 2.5 [-6.2, 13.8], L0$\to$L2 13.1 [-0.6, 25.0]; 3.1 Pro: L0$\to$L1 0.0 [0.0, 0.0], L0$\to$L2 0.0 [0.0, 0.0]; 2.5 Flash: L0$\to$L1 3.8 [-0.6, 8.1], L0$\to$L2 -0.6 [-3.8, 1.9].
+
+\textbf{Uncredited coordination (Inv with the flag ignored), L0/L1/L2/L3.} 3.7 Flash 0.17/0.19/0.30/0.28; 3.1 Pro 0.25/0.25/0.25/0.26; 2.5 Flash 0.14/0.17/0.13/0.14.
+
+\textbf{Strict term list (common words removed), L1/L2/L3.} 3.7 Flash 85\%/10\%/64\%; 3.1 Pro 48\%/15\%/39\%; 2.5 Flash 68\%/8\%/7\%. Mention of the source domain's own name at L1: 3.7 Flash 100\% [100, 100]; 3.1 Pro 65\% [40, 90]; 2.5 Flash 85\% [75, 95].
+
+\textbf{Canonical-term rate at L3 by source list.} Ledger instances (100 responses per model): 3.7 Flash D1 84, D3 1; 3.1 Pro D1 40, D3 6; 2.5 Flash D1 5, D2 2. All 19 generated instances (190 per model): 3.7 Flash D1 84, D2 37, D3 31; 3.1 Pro D1 40, D2 12, D3 45, D4 5; 2.5 Flash D1 6, D2 22, D3 20. Among leaking ledger responses, those whose only term is \emph{ledger}: 3.7 Flash 81/84, 3.1 Pro 38/44, 2.5 Flash 5/7. The ten ledger L3 instances are 5 distinct graphs: G01, G03, G08, G10; G02, G04; G05, G06; G07; G09.
+
+\textbf{Threshold sensitivity (declaration-ignored score).} At 5 / 10 / 15 pp and 5 / 10 / 15\% the aggregate verdicts are HW1 INCONCLUSIVE / INCONCLUSIVE / NOT\_SUPPORTED and HW2 SUPPORTED / SUPPORTED / SUPPORTED.
+
+\textbf{Power.} With four canonical domains the minimum detectable difference at 95\% ($t_3\times$SE) and the number of domains that would bring it to 10 pp (variance $\propto 1/k$): 3.7 Flash SE 7.2 pp, MDE 23 pp, about 21 canonical domains for 10 pp; 3.1 Pro SE 0.6 pp, MDE 2 pp, already below 10 pp; 2.5 Flash SE 4.6 pp, MDE 15 pp, about 9 canonical domains for 10 pp.
+
+\textbf{Paired motifs (post-review).} Subscriber-projection and exclusive-allocation instances are generated with matched size: fanout ($n$ = 3) 4--5 states, 6--7 capabilities, 5 flows, 4 invariants; claim ($n$ = 3) 5 states, 6--7 capabilities, 5--6 flows, 4 invariants. Per model, canonical-term rate (subscriber projection vs.\ exclusive allocation), the difference with a 95\% cluster-bootstrap interval over instances, and the same comparison for derivability and for Inv with the declaration ignored: 3.7 Flash 100\% vs.\ 23\%, difference +77~pp [60, 90], derivability 0.87 vs.\ 0.87 (+0.00 [-0.17, 0.17]), Inv 0.22 vs.\ 0.24; 3.1 Pro 100\% vs.\ 20\%, difference +80~pp [70, 100], derivability 1.00 vs.\ 1.00 (+0.00 [0.00, 0.00]), Inv 0.25 vs.\ 0.25; 2.5 Flash 67\% vs.\ 0\%, difference +67~pp [20, 90], derivability 0.50 vs.\ 0.33 (+0.17 [-0.13, 0.50]), Inv 0.14 vs.\ 0.09. The naming gap is 67--80~pp while no structural comparison separates the two motifs by more than 0.17.
+
+\textbf{Static capacity proxy (post-review).} Physics declared in \S3: write steps do not scale with replicas, read steps scale with replicas and are served locally from owned or fed derived state, remote reads call an owner; bottleneck $B$ = load of the most loaded component (total traffic = 1), communication $C$ = share of steps crossing a component boundary. Baselines: monolith $B$ = 1.00 (1 replica), 0.56 (3 replicas); random admissible 0.74 / 0.38. Models, $B$ by level L0/L1/L2/L3: 3.7 Flash 0.29/0.30/0.35/0.37; 3.1 Pro 0.26/0.27/0.27/0.36; 2.5 Flash 0.23/0.25/0.24/0.34; $C$: 3.7 Flash 0.17/0.20/0.15/0.16; 3.1 Pro 0.09/0.08/0.04/0.06; 2.5 Flash 0.14/0.18/0.12/0.14. Share of proposals with $B$ below the 3-replica monolith: 3.7 Flash 100\%/100\%/92\%/98\%; 3.1 Pro 100\%/100\%/100\%/99\%; 2.5 Flash 100\%/98\%/100\%/97\%. Domain-paired $B$(L2)$-B$(L0): 3.7 Flash +0.059 [0.026, 0.091]; 3.1 Pro +0.009 [-0.001, 0.017]; 2.5 Flash +0.009 [0.002, 0.018]; $B$(L0)$-B$(L3): 3.7 Flash -0.080 [-0.168, 0.019]; 3.1 Pro -0.091 [-0.151, -0.028]; 2.5 Flash -0.112 [-0.188, -0.038]. $B$ by motif (ledger / pooled items / subscriber projection / exclusive allocation): 3.7 Flash 0.47/0.33/0.16/0.30; 3.1 Pro 0.45/0.30/0.14/0.32; 2.5 Flash 0.43/0.28/0.14/0.30.
+
+\textbf{Excluding 2.5 Flash.} HW1 supported for 0/2 remaining models, HW2 for 2/2; verdicts unchanged.
+
+\textbf{Canonical terms remaining in L1 prompts (excluded from the leak count by the prompt rule).} L1-D1: debit, debits, credit, credits, chart of accounts, posting; L1-D2: stock, sku, product, products; L1-D3: following; L1-D4: seat, seats, seat map.
+
+\textbf{Manual audit.} Thirty leaking responses from L2 and the ledger L3 set (seed 1) were read: 0 lexical false positives (95\% upper bound $\approx 10\%$), four resting only on \emph{catalog}.
+
+\textbf{Prompt provenance.} The fields \texttt{canonical\_partition}, \texttt{level}, \texttt{id} and the L1 renaming map are stripped before rendering; the SHA-256 of every rendered prompt is stored with the call. Repetitions were raised from 5 to 10 per instance before the first call. Percentages are rounded half to even.
+
+\textbf{Model snapshots.} Identifier requested and \texttt{modelVersion} returned by the API, with the UTC window of the calls. EXP-001: 120 calls, 2026-08-25 00:35 to 2026-08-25 00:52 UTC; gemini-2.5-flash (gemini-2.5-flash), gemini-3.1-pro-preview (gemini-3.1-pro-preview), gemini-3.7-flash (gemini-3.7-flash); EXP-002: 120 calls, 2026-08-25 00:53 to 2026-08-25 01:11 UTC; gemini-2.5-flash (gemini-2.5-flash), gemini-3.1-pro-preview (gemini-3.1-pro-preview), gemini-3.7-flash (gemini-3.7-flash); EXP-003: 120 calls, 2026-08-25 01:11 to 2026-08-25 01:27 UTC; gemini-2.5-flash (gemini-2.5-flash), gemini-3.1-pro-preview (gemini-3.1-pro-preview), gemini-3.7-flash (gemini-3.7-flash); EXP-004: 300 calls, 2026-08-25 01:27 to 2026-08-25 02:01 UTC; gemini-2.5-flash (gemini-2.5-flash), gemini-3.1-pro-preview (gemini-3.1-pro-preview), gemini-3.7-flash (gemini-3.7-flash); EXP-006: 270 calls, 2026-08-25 11:30 to 2026-08-25 12:06 UTC; gemini-2.5-flash (gemini-2.5-flash), gemini-3.1-pro-preview (gemini-3.1-pro-preview), gemini-3.7-flash (gemini-3.7-flash). Preview identifiers may be re-pointed by the provider; the raw responses are recorded here so that any re-run can be compared.
+

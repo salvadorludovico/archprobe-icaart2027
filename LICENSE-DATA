@@ -1,0 +1,14 @@
+Data, protocol and generated outputs
+
+The contents of results/, protocolo/, tables/ and figures/ (the domains, the frozen protocol,
+the 930 raw model responses, the processed results, tables and figures) are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Copyright (c) 2026 Jonatas Novais Tomazini, Salvador Ludovico Paranhos, Sávio Salvarino Teles de Oliveira and Vinícius Alboneti Aguiar
+
+You may share and adapt this material for any purpose, provided you give appropriate credit
+(cite the paper, see README.md), provide a link to the license and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+The code in src/, tests/ and reproduction/ is licensed separately under the MIT License (see LICENSE).

@@ -1,0 +1,181 @@
+{
+ "id": "G02",
+ "level": "L3",
+ "name": "System G02",
+ "narrative": "A software system with the states, capabilities, invariants, flows and constraints specified below.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "Z231",
+   "kind": "quantity",
+   "description": "A quantity held per unit; it can be moved between units.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "Z334",
+   "kind": "sequence",
+   "description": "An append-only log of movement events.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "Z597",
+   "kind": "record",
+   "description": "The registry of units and their attributes.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "Z835",
+   "kind": "record",
+   "description": "A projection aggregating the log per unit and per interval.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "Z733",
+   "kind": "record",
+   "description": "Per-element claims: each element of the registry can be claimed by at most one requester.",
+   "durable": true
+  },
+  {
+   "id": "S6",
+   "name": "Z709",
+   "kind": "set",
+   "description": "A relation linking requesters to the units they observe.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "Op14",
+   "reads": [
+    "S1",
+    "S3"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Moves an amount of S1 from one unit to another, keeping the total unchanged, and appends the movement to S2.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "Op64",
+   "reads": [
+    "S1"
+   ],
+   "writes": [],
+   "description": "Returns the current S1 of one unit.",
+   "staleness": "bounded"
+  },
+  {
+   "id": "P3",
+   "name": "Op37",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes S4 from S2.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "Op95",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns an aggregate from S4.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "Op37",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Adds a unit to S3.",
+   "staleness": "none"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "The total of S1 over all units is unchanged by every movement."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S2"
+   ],
+   "description": "S4 must be derivable from S2 alone."
+  },
+  {
+   "id": "I3",
+   "type": "ordering",
+   "over": [
+    "S2"
+   ],
+   "description": "Movements in S2 have a single global order."
+  },
+  {
+   "id": "I4",
+   "type": "uniqueness",
+   "over": [
+    "S3"
+   ],
+   "description": "Unit identifiers in S3 are unique."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P4"
+   ],
+   "share": 0.42
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P3",
+    "P4"
+   ],
+   "share": 0.41
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.17
+  }
+ ],
+ "constraints": {
+  "max_components": 5,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5",
+   "S6"
+  ]
+ }
+}

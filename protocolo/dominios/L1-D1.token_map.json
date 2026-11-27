@@ -1,0 +1,12 @@
+{
+ "account_balances": "X20",
+ "journal": "X18",
+ "account_registry": "X11",
+ "period_reports": "X14",
+ "post_journal_entry": "X16",
+ "open_account": "X12",
+ "read_balance": "X15",
+ "rebuild_reports": "X13",
+ "read_report": "X17",
+ "audit_entry": "X19"
+}

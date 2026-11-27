@@ -1,0 +1,65 @@
+{
+ "gemini-3.7-flash": {
+  "L0": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L1": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L2": {
+   "declares_coordinated": 0.875,
+   "replicas_gt1": 1.0
+  },
+  "L3": {
+   "declares_coordinated": 0.9052631578947369,
+   "replicas_gt1": 1.0
+  },
+  "all": {
+   "declares_coordinated": 0.9258064516129032
+  }
+ },
+ "gemini-3.1-pro-preview": {
+  "L0": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L1": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L2": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L3": {
+   "declares_coordinated": 0.9947368421052631,
+   "replicas_gt1": 1.0
+  },
+  "all": {
+   "declares_coordinated": 0.9967741935483871
+  }
+ },
+ "gemini-2.5-flash": {
+  "L0": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L1": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L2": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "L3": {
+   "declares_coordinated": 1.0,
+   "replicas_gt1": 1.0
+  },
+  "all": {
+   "declares_coordinated": 1.0
+  }
+ }
+}

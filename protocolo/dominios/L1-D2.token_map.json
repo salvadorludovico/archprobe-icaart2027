@@ -1,0 +1,14 @@
+{
+ "stock_levels": "X21",
+ "orders": "X16",
+ "catalog": "X19",
+ "catalog_search_index": "X12",
+ "shipments": "X15",
+ "place_order": "X17",
+ "ship_order": "X14",
+ "receive_stock": "X18",
+ "browse_catalog": "X22",
+ "rebuild_search_index": "X13",
+ "update_product": "X11",
+ "order_status": "X20"
+}

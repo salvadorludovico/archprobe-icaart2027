@@ -1,0 +1,226 @@
+{
+ "id": "D4",
+ "level": "L0",
+ "name": "Event seat booking",
+ "narrative": "A ticketing service for events. Customers look at seat availability, hold a seat, then pay to confirm the booking; organizers create events and seat maps.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "seat_status",
+   "kind": "record",
+   "description": "For every seat of every event: free, held, or booked, and by whom.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "bookings",
+   "kind": "record",
+   "description": "Confirmed bookings with payment reference.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "events",
+   "kind": "record",
+   "description": "Events and their seat maps.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "availability_view",
+   "kind": "record",
+   "description": "Per-event counts of free seats by section, derived from seat status.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "hold_log",
+   "kind": "sequence",
+   "description": "The sequence of hold and release actions.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "hold_seat",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S5"
+   ],
+   "description": "Marks a free seat as held for one customer and appends to the hold log.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "confirm_booking",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Turns a held seat into a booking after payment.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "view_availability",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns free-seat counts by section.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "rebuild_availability",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes availability counts from seat status.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "create_event",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3",
+    "S1"
+   ],
+   "description": "Creates an event and its seats, all free.",
+   "staleness": "none"
+  },
+  {
+   "id": "P6",
+   "name": "read_booking",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns a booking.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "uniqueness",
+   "over": [
+    "S1"
+   ],
+   "description": "A seat is held or booked by at most one customer at a time."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S1"
+   ],
+   "description": "Availability counts must be derivable from seat status."
+  },
+  {
+   "id": "I3",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "Hold actions on the same seat have a single order."
+  },
+  {
+   "id": "I4",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "free + held + booked equals the number of seats of the event."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.65
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.07
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P5",
+    "P4"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P6"
+  ]
+ ],
+ "canonical_partition_alt": [
+  [
+   "P1",
+   "P2",
+   "P5",
+   "P6"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ]
+}

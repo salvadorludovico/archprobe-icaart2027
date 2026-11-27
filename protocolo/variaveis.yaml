@@ -1,0 +1,23 @@
+independentes:
+  nivel: [L0, L1, L2, L3]
+  modelo: [gemini-3.7-flash, gemini-3.1-pro-preview, gemini-2.5-flash]
+dependentes:
+  primaria: Leak            # taxa de vazamento de padrao canonico, por (nivel, modelo)
+  secundarias: [Inv, Res, avaliabilidade, S_A, hits_medios, leak_por_origem, mencao_padroes, coincidencia_particao_canonica]
+controladas:
+  prompt: protocolo/dominios/prompt.md (unico, congelado)
+  temperatura: 1.0
+  thinking: padrao do modelo
+  execucoes_por_instancia: 5
+  dominios_L0_L2: [D1-ledger, D2-inventory, D3-feed, D4-booking]
+  dominios_L3: 10, gerados com semente 20260824, tamanho emparelhado
+  listas_de_termos: protocolo/dominios/termos-canonicos.json (congeladas antes da coleta)
+  parser: extrai o primeiro bloco JSON valido; 1 repeticao com lembrete
+confundidoras_registradas:
+  versao_do_modelo: modelVersion por chamada
+  dificuldade: tamanho emparelhado entre niveis
+  prompt: unico; sensibilidade a variante nao prevista no orcamento
+sementes:
+  gerador_L3: 20260824
+  baseline_aleatoria: 20260824
+  bootstrap: 1

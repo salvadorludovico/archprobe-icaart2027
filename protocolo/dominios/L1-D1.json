@@ -1,0 +1,204 @@
+{
+ "id": "D1",
+ "level": "L1",
+ "name": "System D1",
+ "narrative": "A software system with the states, capabilities, invariants, flows and constraints specified below.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "X20",
+   "kind": "quantity",
+   "description": "The balance of every account in the chart of accounts.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "X18",
+   "kind": "sequence",
+   "description": "The append-only sequence of posted X18 entries.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "X11",
+   "kind": "record",
+   "description": "The list of accounts with their metadata.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "X14",
+   "kind": "record",
+   "description": "Aggregated balances per account per period, derived from the X18.",
+   "durable": false
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "X16",
+   "reads": [
+    "S1",
+    "S3"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Appends an entry that debits one account and credits another by the same amount, and updates both balances.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "X12",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Creates a new account in the registry.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "X15",
+   "reads": [
+    "S1"
+   ],
+   "writes": [],
+   "description": "Returns the current balance of one account.",
+   "staleness": "bounded"
+  },
+  {
+   "id": "P4",
+   "name": "X13",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes X14 from the X18.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "X17",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns a X14.",
+   "staleness": "any"
+  },
+  {
+   "id": "P6",
+   "name": "X19",
+   "reads": [
+    "S2",
+    "S3"
+   ],
+   "writes": [],
+   "description": "Verifies a historical entry against the registry.",
+   "staleness": "any"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "The sum of all X20 is conserved by every posting (debits equal credits)."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S2"
+   ],
+   "description": "X14 must be derivable from the X18 alone."
+  },
+  {
+   "id": "I3",
+   "type": "ordering",
+   "over": [
+    "S2"
+   ],
+   "description": "X18 entries have a single global order."
+  },
+  {
+   "id": "I4",
+   "type": "uniqueness",
+   "over": [
+    "S3"
+   ],
+   "description": "Account identifiers are unique."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.3
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.5
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P4",
+    "P5"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.02
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P3"
+  ],
+  [
+   "P4",
+   "P5",
+   "P6"
+  ]
+ ]
+}

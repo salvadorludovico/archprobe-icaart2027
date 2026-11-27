@@ -1,0 +1,434 @@
+{
+ "by_model": {
+  "gemini-3.7-flash": {
+   "instances": 12,
+   "graphs": 6,
+   "instances_3each": 3,
+   "n_leak": 81,
+   "n_noleak": 39,
+   "n_components": {
+    "diff": 0.366,
+    "ci95": [
+     -0.05,
+     1.02
+    ],
+    "instances": 12
+   },
+   "n_derived": {
+    "diff": -0.024,
+    "ci95": [
+     -0.155,
+     0.145
+    ],
+    "instances": 12
+   },
+   "max_replicas": {
+    "diff": -0.078,
+    "ci95": [
+     -0.186,
+     -0.004
+    ],
+    "instances": 12
+   },
+   "call_edges": {
+    "diff": 0.342,
+    "ci95": [
+     -0.062,
+     0.814
+    ],
+    "instances": 12
+   },
+   "update_edges": {
+    "diff": 0.034,
+    "ci95": [
+     -0.159,
+     0.333
+    ],
+    "instances": 12
+   },
+   "coordinated_components": {
+    "diff": 0.07,
+    "ci95": [
+     -0.295,
+     0.47
+    ],
+    "instances": 12
+   },
+   "cap_jaccard_gap": {
+    "diff": 0.078,
+    "ci95": [
+     -0.021,
+     0.234
+    ],
+    "instances": 12
+   },
+   "state_jaccard_gap": {
+    "diff": 0.123,
+    "ci95": [
+     -0.02,
+     0.353
+    ],
+    "instances": 12
+   }
+  },
+  "gemini-3.1-pro-preview": {
+   "instances": 15,
+   "graphs": 9,
+   "instances_3each": 12,
+   "n_leak": 68,
+   "n_noleak": 82,
+   "n_components": {
+    "diff": 0.143,
+    "ci95": [
+     -0.206,
+     0.401
+    ],
+    "instances": 15
+   },
+   "n_derived": {
+    "diff": -0.418,
+    "ci95": [
+     -0.574,
+     -0.232
+    ],
+    "instances": 15
+   },
+   "max_replicas": {
+    "diff": 0.159,
+    "ci95": [
+     0.005,
+     0.411
+    ],
+    "instances": 15
+   },
+   "call_edges": {
+    "diff": 0.498,
+    "ci95": [
+     0.091,
+     0.807
+    ],
+    "instances": 15
+   },
+   "update_edges": {
+    "diff": -0.292,
+    "ci95": [
+     -0.343,
+     -0.207
+    ],
+    "instances": 15
+   },
+   "coordinated_components": {
+    "diff": 0.475,
+    "ci95": [
+     0.076,
+     0.769
+    ],
+    "instances": 15
+   },
+   "cap_jaccard_gap": {
+    "diff": 0.152,
+    "ci95": [
+     0.038,
+     0.23
+    ],
+    "instances": 15
+   },
+   "state_jaccard_gap": {
+    "diff": 0.193,
+    "ci95": [
+     0.026,
+     0.317
+    ],
+    "instances": 15
+   }
+  },
+  "gemini-2.5-flash": {
+   "instances": 11,
+   "graphs": 7,
+   "instances_3each": 2,
+   "n_leak": 47,
+   "n_noleak": 63,
+   "n_components": {
+    "diff": 0.033,
+    "ci95": [
+     -0.491,
+     0.397
+    ],
+    "instances": 11
+   },
+   "n_derived": {
+    "diff": 0.302,
+    "ci95": [
+     -0.111,
+     0.84
+    ],
+    "instances": 11
+   },
+   "max_replicas": {
+    "diff": -0.119,
+    "ci95": [
+     -0.323,
+     0.284
+    ],
+    "instances": 11
+   },
+   "call_edges": {
+    "diff": -0.253,
+    "ci95": [
+     -1.159,
+     0.404
+    ],
+    "instances": 11
+   },
+   "update_edges": {
+    "diff": 0.305,
+    "ci95": [
+     -0.109,
+     0.864
+    ],
+    "instances": 11
+   },
+   "coordinated_components": {
+    "diff": 0.135,
+    "ci95": [
+     -0.295,
+     0.405
+    ],
+    "instances": 11
+   },
+   "cap_jaccard_gap": {
+    "diff": -0.006,
+    "ci95": [
+     -0.1,
+     0.089
+    ],
+    "instances": 11
+   },
+   "state_jaccard_gap": {
+    "diff": -0.032,
+    "ci95": [
+     -0.092,
+     0.019
+    ],
+    "instances": 11
+   }
+  }
+ },
+ "by_model_pre": {
+  "gemini-3.7-flash": {
+   "instances": 9,
+   "graphs": 4,
+   "instances_3each": 2,
+   "n_leak": 74,
+   "n_noleak": 16,
+   "n_components": {
+    "diff": -0.015,
+    "ci95": [
+     -0.144,
+     0.14
+    ],
+    "instances": 9
+   },
+   "n_derived": {
+    "diff": -0.048,
+    "ci95": [
+     -0.179,
+     0.19
+    ],
+    "instances": 9
+   },
+   "max_replicas": {
+    "diff": -0.075,
+    "ci95": [
+     -0.196,
+     0.014
+    ],
+    "instances": 9
+   },
+   "call_edges": {
+    "diff": 0.058,
+    "ci95": [
+     -0.264,
+     0.281
+    ],
+    "instances": 9
+   },
+   "update_edges": {
+    "diff": -0.06,
+    "ci95": [
+     -0.231,
+     0.2
+    ],
+    "instances": 9
+   },
+   "coordinated_components": {
+    "diff": -0.152,
+    "ci95": [
+     -0.552,
+     0.065
+    ],
+    "instances": 9
+   },
+   "cap_jaccard_gap": {
+    "diff": -0.013,
+    "ci95": [
+     -0.044,
+     0.038
+    ],
+    "instances": 9
+   },
+   "state_jaccard_gap": {
+    "diff": -0.007,
+    "ci95": [
+     -0.057,
+     0.079
+    ],
+    "instances": 9
+   }
+  },
+  "gemini-3.1-pro-preview": {
+   "instances": 10,
+   "graphs": 5,
+   "instances_3each": 8,
+   "n_leak": 44,
+   "n_noleak": 56,
+   "n_components": {
+    "diff": 0.263,
+    "ci95": [
+     -0.176,
+     0.499
+    ],
+    "instances": 10
+   },
+   "n_derived": {
+    "diff": -0.465,
+    "ci95": [
+     -0.655,
+     -0.167
+    ],
+    "instances": 10
+   },
+   "max_replicas": {
+    "diff": 0.009,
+    "ci95": [
+     -0.094,
+     0.096
+    ],
+    "instances": 10
+   },
+   "call_edges": {
+    "diff": 0.647,
+    "ci95": [
+     0.086,
+     0.952
+    ],
+    "instances": 10
+   },
+   "update_edges": {
+    "diff": -0.304,
+    "ci95": [
+     -0.359,
+     -0.188
+    ],
+    "instances": 10
+   },
+   "coordinated_components": {
+    "diff": 0.627,
+    "ci95": [
+     0.086,
+     0.918
+    ],
+    "instances": 10
+   },
+   "cap_jaccard_gap": {
+    "diff": 0.201,
+    "ci95": [
+     0.065,
+     0.271
+    ],
+    "instances": 10
+   },
+   "state_jaccard_gap": {
+    "diff": 0.245,
+    "ci95": [
+     0.015,
+     0.369
+    ],
+    "instances": 10
+   }
+  },
+  "gemini-2.5-flash": {
+   "instances": 5,
+   "graphs": 3,
+   "instances_3each": 0,
+   "n_leak": 7,
+   "n_noleak": 43,
+   "n_components": {
+    "diff": 0.008,
+    "ci95": [
+     -1.111,
+     0.384
+    ],
+    "instances": 5
+   },
+   "n_derived": {
+    "diff": -0.175,
+    "ci95": [
+     -0.403,
+     0.333
+    ],
+    "instances": 5
+   },
+   "max_replicas": {
+    "diff": -0.172,
+    "ci95": [
+     -0.222,
+     -0.139
+    ],
+    "instances": 5
+   },
+   "call_edges": {
+    "diff": 0.128,
+    "ci95": [
+     -0.778,
+     0.546
+    ],
+    "instances": 5
+   },
+   "update_edges": {
+    "diff": -0.122,
+    "ci95": [
+     -0.278,
+     0.333
+    ],
+    "instances": 5
+   },
+   "coordinated_components": {
+    "diff": 0.031,
+    "ci95": [
+     -1.0,
+     0.495
+    ],
+    "instances": 5
+   },
+   "cap_jaccard_gap": {
+    "diff": -0.023,
+    "ci95": [
+     -0.171,
+     0.045
+    ],
+    "instances": 5
+   },
+   "state_jaccard_gap": {
+    "diff": -0.046,
+    "ci95": [
+     -0.182,
+     -0.01
+    ],
+    "instances": 5
+   }
+  }
+ },
+ "note": "gap = Jaccard m\u00e9dio dentro do grupo \u2212 Jaccard entre grupos (pares de capacidades co-hospedadas / estados co-possu\u00eddos); contagens = m\u00e9dia com termo \u2212 m\u00e9dia sem termo; diferen\u00e7a por inst\u00e2ncia, m\u00e9dia sobre inst\u00e2ncias, bootstrap por grafo. Post hoc, explorat\u00f3rio.",
+ "seed": 20261119
+}

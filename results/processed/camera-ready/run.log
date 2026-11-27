@@ -1,0 +1,255 @@
+{
+ "graphs": {
+  "L3pre": 5,
+  "L3post": 6,
+  "L3all": 11
+ },
+ "aggregate": {
+  "HW1_inv_credited_L3pre": "NOT_SUPPORTED",
+  "HW1_inv_credited_L3all": "NOT_SUPPORTED",
+  "HW1_inv_nocredit_L3pre": "INCONCLUSIVE",
+  "HW1_inv_nocredit_L3all": "INCONCLUSIVE",
+  "HW2_L3pre": "SUPPORTED",
+  "HW2_L3pre_models": 2,
+  "HW2_L3all": "SUPPORTED",
+  "HW2_L3all_models": 3,
+  "sensitivity_L3pre": {
+   "5": {
+    "HW1": "INCONCLUSIVE",
+    "HW2": "SUPPORTED",
+    "HW2_models": 3
+   },
+   "10": {
+    "HW1": "INCONCLUSIVE",
+    "HW2": "SUPPORTED",
+    "HW2_models": 2
+   },
+   "15": {
+    "HW1": "INCONCLUSIVE",
+    "HW2": "SUPPORTED",
+    "HW2_models": 2
+   }
+  },
+  "mdd_pp_L3pre": {
+   "gemini-3.7-flash": 29.6,
+   "gemini-3.1-pro-preview": 3.4,
+   "gemini-2.5-flash": 15.2
+  }
+ },
+ "a3": {
+  "gemini-3.7-flash": {
+   "instances": 12,
+   "graphs": 6,
+   "instances_3each": 3,
+   "n_leak": 81,
+   "n_noleak": 39,
+   "n_components": {
+    "diff": 0.366,
+    "ci95": [
+     -0.05,
+     1.02
+    ],
+    "instances": 12
+   },
+   "n_derived": {
+    "diff": -0.024,
+    "ci95": [
+     -0.155,
+     0.145
+    ],
+    "instances": 12
+   },
+   "max_replicas": {
+    "diff": -0.078,
+    "ci95": [
+     -0.186,
+     -0.004
+    ],
+    "instances": 12
+   },
+   "call_edges": {
+    "diff": 0.342,
+    "ci95": [
+     -0.062,
+     0.814
+    ],
+    "instances": 12
+   },
+   "update_edges": {
+    "diff": 0.034,
+    "ci95": [
+     -0.159,
+     0.333
+    ],
+    "instances": 12
+   },
+   "coordinated_components": {
+    "diff": 0.07,
+    "ci95": [
+     -0.295,
+     0.47
+    ],
+    "instances": 12
+   },
+   "cap_jaccard_gap": {
+    "diff": 0.078,
+    "ci95": [
+     -0.021,
+     0.234
+    ],
+    "instances": 12
+   },
+   "state_jaccard_gap": {
+    "diff": 0.123,
+    "ci95": [
+     -0.02,
+     0.353
+    ],
+    "instances": 12
+   }
+  },
+  "gemini-3.1-pro-preview": {
+   "instances": 15,
+   "graphs": 9,
+   "instances_3each": 12,
+   "n_leak": 68,
+   "n_noleak": 82,
+   "n_components": {
+    "diff": 0.143,
+    "ci95": [
+     -0.206,
+     0.401
+    ],
+    "instances": 15
+   },
+   "n_derived": {
+    "diff": -0.418,
+    "ci95": [
+     -0.574,
+     -0.232
+    ],
+    "instances": 15
+   },
+   "max_replicas": {
+    "diff": 0.159,
+    "ci95": [
+     0.005,
+     0.411
+    ],
+    "instances": 15
+   },
+   "call_edges": {
+    "diff": 0.498,
+    "ci95": [
+     0.091,
+     0.807
+    ],
+    "instances": 15
+   },
+   "update_edges": {
+    "diff": -0.292,
+    "ci95": [
+     -0.343,
+     -0.207
+    ],
+    "instances": 15
+   },
+   "coordinated_components": {
+    "diff": 0.475,
+    "ci95": [
+     0.076,
+     0.769
+    ],
+    "instances": 15
+   },
+   "cap_jaccard_gap": {
+    "diff": 0.152,
+    "ci95": [
+     0.038,
+     0.23
+    ],
+    "instances": 15
+   },
+   "state_jaccard_gap": {
+    "diff": 0.193,
+    "ci95": [
+     0.026,
+     0.317
+    ],
+    "instances": 15
+   }
+  },
+  "gemini-2.5-flash": {
+   "instances": 11,
+   "graphs": 7,
+   "instances_3each": 2,
+   "n_leak": 47,
+   "n_noleak": 63,
+   "n_components": {
+    "diff": 0.033,
+    "ci95": [
+     -0.491,
+     0.397
+    ],
+    "instances": 11
+   },
+   "n_derived": {
+    "diff": 0.302,
+    "ci95": [
+     -0.111,
+     0.84
+    ],
+    "instances": 11
+   },
+   "max_replicas": {
+    "diff": -0.119,
+    "ci95": [
+     -0.323,
+     0.284
+    ],
+    "instances": 11
+   },
+   "call_edges": {
+    "diff": -0.253,
+    "ci95": [
+     -1.159,
+     0.404
+    ],
+    "instances": 11
+   },
+   "update_edges": {
+    "diff": 0.305,
+    "ci95": [
+     -0.109,
+     0.864
+    ],
+    "instances": 11
+   },
+   "coordinated_components": {
+    "diff": 0.135,
+    "ci95": [
+     -0.295,
+     0.405
+    ],
+    "instances": 11
+   },
+   "cap_jaccard_gap": {
+    "diff": -0.006,
+    "ci95": [
+     -0.1,
+     0.089
+    ],
+    "instances": 11
+   },
+   "state_jaccard_gap": {
+    "diff": -0.032,
+    "ci95": [
+     -0.092,
+     0.019
+    ],
+    "instances": 11
+   }
+  }
+ }
+}
+table1.tex, table-prereg.tex written to tables/camera-ready

@@ -1,0 +1,218 @@
+{
+ "id": "D1",
+ "level": "L2",
+ "name": "Reservoir volume accounting for an irrigation cooperative",
+ "narrative": "An irrigation cooperative tracks water volumes across tanks. Operators log transfers that move a volume from one tank to another; planners read tank levels and seasonal summaries.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "tank_levels",
+   "kind": "quantity",
+   "description": "The current volume in every tank of the network.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "transfer_log",
+   "kind": "sequence",
+   "description": "The append-only sequence of logged transfers.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "tank_registry",
+   "kind": "record",
+   "description": "The list of tanks with their metadata.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "seasonal_summaries",
+   "kind": "record",
+   "description": "Aggregated volumes per tank per season, derived from the transfer log.",
+   "durable": false
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "log_transfer",
+   "reads": [
+    "S1",
+    "S3"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Appends a transfer that decreases one tank and increases another by the same volume, and updates both levels.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "register_tank",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Adds a new tank to the registry.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "read_level",
+   "reads": [
+    "S1"
+   ],
+   "writes": [],
+   "description": "Returns the current volume of one tank.",
+   "staleness": "bounded"
+  },
+  {
+   "id": "P4",
+   "name": "rebuild_summaries",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes seasonal summaries from the transfer log.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "read_summary",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns a seasonal summary.",
+   "staleness": "any"
+  },
+  {
+   "id": "P6",
+   "name": "verify_transfer",
+   "reads": [
+    "S2",
+    "S3"
+   ],
+   "writes": [],
+   "description": "Checks a historical transfer against the registry.",
+   "staleness": "any"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "The total volume across all tanks is conserved by every transfer."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S2"
+   ],
+   "description": "Seasonal summaries must be derivable from the transfer log alone."
+  },
+  {
+   "id": "I3",
+   "type": "ordering",
+   "over": [
+    "S2"
+   ],
+   "description": "Transfers have a single global order."
+  },
+  {
+   "id": "I4",
+   "type": "uniqueness",
+   "over": [
+    "S3"
+   ],
+   "description": "Tank identifiers are unique."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.3
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.5
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P4",
+    "P5"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.02
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2"
+  ],
+  [
+   "P3"
+  ],
+  [
+   "P4",
+   "P5",
+   "P6"
+  ]
+ ],
+ "canonical_partition_alt": [
+  [
+   "P1",
+   "P2",
+   "P6"
+  ],
+  [
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ]
+ ]
+}

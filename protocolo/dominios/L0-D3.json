@@ -1,0 +1,219 @@
+{
+ "id": "D3",
+ "level": "L0",
+ "name": "Social network feed",
+ "narrative": "A social network. Users publish posts and follow other users; each user reads a timeline made of the posts of the people they follow.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "posts",
+   "kind": "sequence",
+   "description": "All posts, in publication order.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "follow_graph",
+   "kind": "set",
+   "description": "Who follows whom.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "timelines",
+   "kind": "record",
+   "description": "Per-user list of recent posts from followed users, derived from posts and the follow graph.",
+   "durable": false
+  },
+  {
+   "id": "S4",
+   "name": "like_counts",
+   "kind": "quantity",
+   "description": "Number of likes per post.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "publish_post",
+   "reads": [],
+   "writes": [
+    "S1"
+   ],
+   "description": "Appends a post.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "follow_user",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S2"
+   ],
+   "description": "Adds a follow relation.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "read_timeline",
+   "reads": [
+    "S3"
+   ],
+   "writes": [],
+   "description": "Returns a user's timeline.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "rebuild_timelines",
+   "reads": [
+    "S1",
+    "S2"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Recomputes timelines from posts and follows.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "like_post",
+   "reads": [
+    "S4"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Increments a post's like count once per user.",
+   "staleness": "none"
+  },
+  {
+   "id": "P6",
+   "name": "read_post",
+   "reads": [
+    "S1",
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns a post with its like count.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "derivability",
+   "over": [
+    "S3"
+   ],
+   "from": [
+    "S1",
+    "S2"
+   ],
+   "description": "Timelines must be derivable from posts and the follow graph."
+  },
+  {
+   "id": "I2",
+   "type": "ordering",
+   "over": [
+    "S1"
+   ],
+   "description": "Posts have a single global publication order."
+  },
+  {
+   "id": "I3",
+   "type": "uniqueness",
+   "over": [
+    "S4"
+   ],
+   "description": "A user likes a post at most once."
+  },
+  {
+   "id": "I4",
+   "type": "conservation",
+   "over": [
+    "S4"
+   ],
+   "description": "Like counts equal the number of distinct likers."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.7
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P1",
+    "P4"
+   ],
+   "share": 0.08
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P5"
+   ],
+   "share": 0.05
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P2",
+    "P4"
+   ],
+   "share": 0.02
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S4"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P6"
+  ],
+  [
+   "P2"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P5"
+  ]
+ ],
+ "canonical_partition_alt": [
+  [
+   "P1",
+   "P2",
+   "P5",
+   "P6"
+  ],
+  [
+   "P3",
+   "P4"
+  ]
+ ]
+}

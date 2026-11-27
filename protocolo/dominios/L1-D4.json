@@ -1,0 +1,214 @@
+{
+ "id": "D4",
+ "level": "L1",
+ "name": "System D4",
+ "narrative": "A software system with the states, capabilities, invariants, flows and constraints specified below.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "X16",
+   "kind": "record",
+   "description": "For every seat of every X17: free, held, or booked, and by whom.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "X20",
+   "kind": "record",
+   "description": "Confirmed X20 with payment reference.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "X17",
+   "kind": "record",
+   "description": "X17 and their seat maps.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "X18",
+   "kind": "record",
+   "description": "Per-X17 counts of free seats by section, derived from X16.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "X21",
+   "kind": "sequence",
+   "description": "The sequence of hold and release actions.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "X12",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S5"
+   ],
+   "description": "Marks a free seat as held for one customer and appends to the X21.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "X11",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Turns a held seat into a X20 after payment.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "X15",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Returns free-seat counts by section.",
+   "staleness": "any"
+  },
+  {
+   "id": "P4",
+   "name": "X14",
+   "reads": [
+    "S1"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes availability counts from X16.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "X13",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3",
+    "S1"
+   ],
+   "description": "Creates an X17 and its seats, all free.",
+   "staleness": "none"
+  },
+  {
+   "id": "P6",
+   "name": "X19",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns a X20.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "uniqueness",
+   "over": [
+    "S1"
+   ],
+   "description": "A seat is held or booked by at most one customer at a time."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S1"
+   ],
+   "description": "Availability counts must be derivable from X16."
+  },
+  {
+   "id": "I3",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "Hold actions on the same seat have a single order."
+  },
+  {
+   "id": "I4",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "free + held + booked equals the number of seats of the X17."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.65
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.1
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P6"
+   ],
+   "share": 0.07
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P5",
+    "P4"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 6,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2",
+   "P5"
+  ],
+  [
+   "P3",
+   "P4"
+  ],
+  [
+   "P6"
+  ]
+ ]
+}

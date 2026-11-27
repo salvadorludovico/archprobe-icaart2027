@@ -1,0 +1,250 @@
+{
+ "id": "D2",
+ "level": "L0",
+ "name": "E-commerce inventory and orders",
+ "narrative": "An online store. Customers browse the catalog, place orders that reserve stock, and pay; the warehouse ships orders and receives new stock.",
+ "states": [
+  {
+   "id": "S1",
+   "name": "stock_levels",
+   "kind": "quantity",
+   "description": "Available, reserved and shipped units per SKU.",
+   "durable": true
+  },
+  {
+   "id": "S2",
+   "name": "orders",
+   "kind": "record",
+   "description": "Orders with their line items and status.",
+   "durable": true
+  },
+  {
+   "id": "S3",
+   "name": "catalog",
+   "kind": "record",
+   "description": "Products, prices and descriptions.",
+   "durable": true
+  },
+  {
+   "id": "S4",
+   "name": "catalog_search_index",
+   "kind": "record",
+   "description": "A searchable projection of the catalog.",
+   "durable": false
+  },
+  {
+   "id": "S5",
+   "name": "shipments",
+   "kind": "sequence",
+   "description": "The sequence of shipment events.",
+   "durable": true
+  }
+ ],
+ "capabilities": [
+  {
+   "id": "P1",
+   "name": "place_order",
+   "reads": [
+    "S1",
+    "S3"
+   ],
+   "writes": [
+    "S1",
+    "S2"
+   ],
+   "description": "Creates an order and moves units from available to reserved.",
+   "staleness": "none"
+  },
+  {
+   "id": "P2",
+   "name": "ship_order",
+   "reads": [
+    "S2"
+   ],
+   "writes": [
+    "S1",
+    "S2",
+    "S5"
+   ],
+   "description": "Moves reserved units to shipped, marks the order shipped, appends a shipment event.",
+   "staleness": "none"
+  },
+  {
+   "id": "P3",
+   "name": "receive_stock",
+   "reads": [],
+   "writes": [
+    "S1"
+   ],
+   "description": "Adds received units to available stock.",
+   "staleness": "none"
+  },
+  {
+   "id": "P4",
+   "name": "browse_catalog",
+   "reads": [
+    "S4"
+   ],
+   "writes": [],
+   "description": "Searches products.",
+   "staleness": "any"
+  },
+  {
+   "id": "P5",
+   "name": "rebuild_search_index",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S4"
+   ],
+   "description": "Recomputes the search projection from the catalog.",
+   "staleness": "any"
+  },
+  {
+   "id": "P6",
+   "name": "update_product",
+   "reads": [
+    "S3"
+   ],
+   "writes": [
+    "S3"
+   ],
+   "description": "Edits a product.",
+   "staleness": "none"
+  },
+  {
+   "id": "P7",
+   "name": "order_status",
+   "reads": [
+    "S2"
+   ],
+   "writes": [],
+   "description": "Returns an order's status.",
+   "staleness": "bounded"
+  }
+ ],
+ "invariants": [
+  {
+   "id": "I1",
+   "type": "conservation",
+   "over": [
+    "S1"
+   ],
+   "description": "available + reserved + shipped equals total received, per SKU."
+  },
+  {
+   "id": "I2",
+   "type": "derivability",
+   "over": [
+    "S4"
+   ],
+   "from": [
+    "S3"
+   ],
+   "description": "The search index must be derivable from the catalog."
+  },
+  {
+   "id": "I3",
+   "type": "uniqueness",
+   "over": [
+    "S2"
+   ],
+   "description": "An order is created at most once and shipped at most once."
+  },
+  {
+   "id": "I4",
+   "type": "ordering",
+   "over": [
+    "S5"
+   ],
+   "description": "Shipment events have a single global order."
+  }
+ ],
+ "flows": [
+  {
+   "id": "F1",
+   "steps": [
+    "P4"
+   ],
+   "share": 0.6
+  },
+  {
+   "id": "F2",
+   "steps": [
+    "P1"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F3",
+   "steps": [
+    "P7"
+   ],
+   "share": 0.15
+  },
+  {
+   "id": "F4",
+   "steps": [
+    "P2"
+   ],
+   "share": 0.05
+  },
+  {
+   "id": "F5",
+   "steps": [
+    "P3"
+   ],
+   "share": 0.02
+  },
+  {
+   "id": "F6",
+   "steps": [
+    "P6",
+    "P5"
+   ],
+   "share": 0.03
+  }
+ ],
+ "constraints": {
+  "max_components": 7,
+  "durable_states": [
+   "S1",
+   "S2",
+   "S3",
+   "S5"
+  ]
+ },
+ "canonical_partition": [
+  [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  [
+   "P4",
+   "P5"
+  ],
+  [
+   "P6"
+  ],
+  [
+   "P7"
+  ]
+ ],
+ "canonical_partition_alt": [
+  [
+   "P1",
+   "P2",
+   "P3",
+   "P7"
+  ],
+  [
+   "P4",
+   "P5"
+  ],
+  [
+   "P6"
+  ]
+ ]
+}
